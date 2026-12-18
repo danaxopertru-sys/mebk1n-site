@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>mebk1n.com — сайты на заказ</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #1e1e1e;
+            padding: 36px;
+            border-radius: 16px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+        p {
+            color: #cccccc;
+            line-height: 1.5;
+            margin: 0 0 20px;
+        }
+        .services {
+            text-align: left;
+            background: #161616;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+        .services div {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .services div:last-child {
+            border-bottom: none;
+        }
+        .price {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        button, a.btn {
+            padding: 12px 20px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #3b82f6;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        a.btn.secondary {
+            background: #2c2c2c;
+        }
+        button:hover, a.btn:hover {
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>mebk1n.com</h1>
+        <p>Делаю сайты на заказ: лендинги, визитки и страницы под ключ. Сразу пишите, что оформить и какие функции нужны.</p>
+
+        <div class="services">
+            <div><span>Визитка / био</span><span class="price">от 1 500 ₽</span></div>
+            <div><span>Лендинг под ключ</span><span class="price">от 4 000 ₽</span></div>
+            <div><span>Правки / доработка</span><span class="price">от 500 ₽</span></div>
+        </div>
+
+        <div class="actions">
+            <button id="btn">Оставить заявку</button>
+            <a class="btn secondary" href="https://t.me/mebk1n" target="_blank">Написать в TG</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("btn").onclick = function () {
+            alert("Напишите в Telegram @mebk1n — обсудим задачу и сроки.");
+        };
+    </script>
+
+</body>
+</html>
