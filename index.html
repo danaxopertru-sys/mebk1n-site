@@ -6,9 +6,10 @@
     <title>mebk1n.com — сайты на заказ</title>
     <style>
         body {
+            position: relative;
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #121212;
+            background: #0b0d12;
             color: #ffffff;
             display: flex;
             justify-content: center;
@@ -16,15 +17,47 @@
             min-height: 100vh;
             padding: 20px;
             box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatGlow 10s ease-in-out infinite alternate;
+        }
+        body::before {
+            background: #3b82f6;
+            top: -120px;
+            left: -120px;
+        }
+        body::after {
+            background: #8b5cf6;
+            bottom: -120px;
+            right: -120px;
+            animation-delay: -5s;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 60px) scale(1.2); }
         }
         .card {
-            background: #1e1e1e;
+            background: rgba(24, 24, 27, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 36px;
             border-radius: 16px;
             max-width: 460px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
         }
         h1 {
             margin: 0 0 10px;
@@ -37,7 +70,7 @@
         }
         .services {
             text-align: left;
-            background: #161616;
+            background: rgba(22, 22, 22, 0.85);
             border-radius: 12px;
             padding: 16px 20px;
             margin-bottom: 22px;
@@ -91,7 +124,7 @@
             padding: 12px;
             border-radius: 8px;
             border: 1px solid #2e2e2e;
-            background: #161616;
+            background: rgba(22, 22, 22, 0.9);
             color: #ffffff;
             font-family: inherit;
             font-size: 14px;
@@ -150,67 +183,4 @@
             <a class="btn secondary" href="https://t.me/mebk1n" target="_blank">Написать в TG</a>
         </div>
 
-        <form id="orderForm" class="order-form" style="display: none;">
-            <select id="service" required>
-                <option value="Визитка / био">Визитка / био</option>
-                <option value="Лендинг под ключ">Лендинг под ключ</option>
-                <option value="Правки / доработка">Правки / доработка</option>
-            </select>
-            <input type="text" id="contact" placeholder="Ваш Telegram (@username) или телефон" required>
-            <textarea id="task" rows="3" placeholder="Опишите, какой сайт нужен" required></textarea>
-            <button type="submit" id="submitBtn">Отправить заявку</button>
-            <p id="formStatus" class="form-status"></p>
-        </form>
-    </div>
-
-    <script>
-    const BOT_TOKEN = "9260829378:AAEHehy5ifZtK-1VSCQfG8HI-l3_StCcb9o";
-    const CHAT_ID = "1366208550";
-
-    const openBtn = document.getElementById("btn");
-    const form = document.getElementById("orderForm");
-
-    openBtn.onclick = function () {
-        const isHidden = form.style.display === "none";
-        form.style.display = isHidden ? "flex" : "none";
-    };
-
-    form.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        const serviceEl = document.getElementById("service");
-        const service = serviceEl ? serviceEl.value : "Не указана";
-        const contact = document.getElementById("contact").value.trim();
-        const task = document.getElementById("task").value.trim();
-        const status = document.getElementById("formStatus");
-        const submitBtn = document.getElementById("submitBtn");
-
-        submitBtn.disabled = true;
-        status.style.color = "#cccccc";
-        status.textContent = "Отправка...";
-
-        const text = `📩 Новая заявка с сайта!\n\n🛠 Услуга: ${service}\n👤 Контакт: ${contact}\n📝 Задача: ${task}`;
-
-        try {
-            const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ chat_id: CHAT_ID, text: text })
-            });
-
-            if (res.ok) {
-                status.style.color = "#4ade80";
-                status.textContent = "Заявка отправлена! Скоро отвечу.";
-                form.reset();
-            } else {
-                throw new Error("Ошибка API");
-            }
-        } catch (err) {
-            status.style.color = "#f87171";
-            status.textContent = "Не удалось отправить. Напишите напрямую в Telegram.";
-        } finally {
-            submitBtn.disabled = false;
-        }
-    });
-    </script>
-</body>
-</html>
+        <form id="orderForm" class="order-form" style
