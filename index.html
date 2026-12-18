@@ -112,7 +112,7 @@
             filter: brightness(1.1);
         }
         .order-form {
-            display: flex;
+            display: none;
             flex-direction: column;
             gap: 10px;
             margin-top: 16px;
@@ -124,63 +124,4 @@
             padding: 12px;
             border-radius: 8px;
             border: 1px solid #2e2e2e;
-            background: rgba(22, 22, 22, 0.9);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 14px;
-            box-sizing: border-box;
-            resize: vertical;
-        }
-        .order-form input:focus,
-        .order-form select:focus,
-        .order-form textarea:focus {
-            outline: none;
-            border-color: #3b82f6;
-        }
-        .form-status {
-            font-size: 14px;
-            margin: 4px 0 0;
-            min-height: 18px;
-        }
-        @media (max-width: 600px) {
-            body {
-                padding: 0;
-                align-items: stretch;
-            }
-            .card {
-                max-width: 100%;
-                min-height: 100dvh;
-                border-radius: 0;
-                padding: 28px 20px;
-                box-sizing: border-box;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
-            .actions {
-                flex-direction: column;
-            }
-            button, a.btn {
-                width: 100%;
-                box-sizing: border-box;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="card">
-        <h1>mebk1n.com</h1>
-        <p>Делаю сайты на заказ: лендинги, визитки и страницы под ключ. Сразу пишите, что оформить и какие функции нужны.</p>
-
-        <div class="services">
-            <div><span>Визитка / био</span><span class="price">от 1 500 ₽</span></div>
-            <div><span>Лендинг под ключ</span><span class="price">от 4 000 ₽</span></div>
-            <div><span>Правки / доработка</span><span class="price">от 500 ₽</span></div>
-        </div>
-
-        <div class="actions">
-            <button type="button" id="btn">Оставить заявку</button>
-            <a class="btn secondary" href="https://t.me/mebk1n" target="_blank">Написать в TG</a>
-        </div>
-
-        <form id="orderForm" class="order-form" style
+            background: rgba(22, 22, 2
