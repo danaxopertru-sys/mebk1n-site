@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mebk1n.com — сайты на заказ</title>
     <style>
         body {
@@ -77,7 +77,30 @@
         button:hover, a.btn:hover {
             filter: brightness(1.1);
         }
-    </style>
+    @media (max-width: 600px) {
+        body {
+            padding: 0;
+            align-items: stretch;
+        }
+        .card {
+            max-width: 100%;
+            min-height: 100dvh;
+            border-radius: 0;
+            padding: 28px 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .actions {
+            flex-direction: column;
+        }
+        button, a.btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
 </head>
 <body>
 
