@@ -5,123 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mebk1n.com — сайты на заказ</title>
     <style>
-        body {
-            position: relative;
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0b0d12;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            box-sizing: border-box;
-            overflow-x: hidden;
-        }
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.35;
-            z-index: -1;
-            pointer-events: none;
-            animation: floatGlow 10s ease-in-out infinite alternate;
-        }
-        body::before {
-            background: #3b82f6;
-            top: -120px;
-            left: -120px;
-        }
-        body::after {
-            background: #8b5cf6;
-            bottom: -120px;
-            right: -120px;
-            animation-delay: -5s;
-        }
-        @keyframes floatGlow {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(80px, 60px) scale(1.2); }
-        }
-        .card {
-            background: rgba(24, 24, 27, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 36px;
-            border-radius: 16px;
-            max-width: 460px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-        }
-        h1 {
-            margin: 0 0 10px;
-            font-size: 28px;
-        }
-        p {
-            color: #cccccc;
-            line-height: 1.5;
-            margin: 0 0 20px;
-        }
-        .services {
-            text-align: left;
-            background: rgba(22, 22, 22, 0.85);
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 22px;
-            font-size: 15px;
-        }
-        .services div {
-            display: flex;
-            justify-content: space-between;
-            padding: 6px 0;
-            border-bottom: 1px solid #2a2a2a;
-        }
-        .services div:last-child {
-            border-bottom: none;
-        }
-        .price {
-            color: #60a5fa;
-            font-weight: bold;
-        }
-        .actions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        button, a.btn {
-            padding: 12px 20px;
-            font-size: 15px;
-            border: none;
-            border-radius: 8px;
-            background: #3b82f6;
-            color: #fff;
-            cursor: pointer;
-            text-decoration: none;
-        }
-        a.btn.secondary {
-            background: #2c2c2c;
-        }
-        button:hover, a.btn:hover {
-            filter: brightness(1.1);
-        }
-        .order-form {
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 16px;
-        }
-        .order-form input,
-        .order-form select,
-        .order-form textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #2e2e2e;
-            background: rgba(22, 22, 2
+        body{position:relative;margin:0;font-family:Arial,sans-serif;background:#0b0d12;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;box-sizing:border-box;overflow-x:hidden}
+        body::before,body::after{content:"";position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1;pointer-events:none;animation:floatGlow 10s ease-in-out infinite alternate}
+        body::before{background:#3b82f6;top:-120px;left:-120px}
+        body::after{background:#8b5cf6;bottom:-120px;right:-120px;animation-delay:-5s}
+        @keyframes floatGlow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(80px,60px) scale(1.2)}}
+        .card{background:rgba(24,24,27,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);padding:36px;border-radius:16px;max-width:460px;width:100%;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+        h1{margin:0 0 10px;font-size:28px}
+        p{color:#ccc;line-height:1.5;margin:0 0 20px}
+        .services{text-align:left;background:rgba(22,22,22,.85);border-radius:12px;padding:16px 20px;margin-bottom:22px;font-size:15px}
+        .services div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #2a2a2a}
+        .services div:last-child{border-bottom:none}
+        .price{color:#60a5fa;font-weight:bold}
+        .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+        button,a.btn{padding:12px 20px;font-size:15px;border:none;border-radius:8px;background:#3b82f6;color:#fff;cursor:pointer;text-decoration:none}
+        a.btn.secondary{background:#2c2c2c}
+        button:hover,a.btn:hover{filter:brightness(1.1)}
+        .order-form{display:none;flex-direction:column;gap:10px;margin-top:16px}
+        .order-form input,.order-form select,.order-form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #2e2e2e;background:rgba(22,22,22,.9);color:#fff;font-family:inherit;font-size:14px;box-sizing:border-box;resize:vertical}
+        .order-form input:focus,.order-form select:focus,.order-form textarea:focus{outline:none;border-color:#3b82f6}
+        .form-status{font-size:14px;margin:4px 0 0;min-height:18px}
+        @media (max-width:600px){body{padding:0;align-items:stretch}.card{max-width:100%;min-height:100dvh;border-radius:0;padding:28px 20px;display:flex;flex-direction:column;justify-content:center}.actions{flex-direction:column}button,a.btn{width:100%;box-sizing:border-box}}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>mebk1n.com</h1>
+        <p>Делаю сайты на заказ: лендинги, визитки и страницы под ключ. Сразу пишите, что оформить и какие функции нужны.</p>
+        <div class="services">
+            <div><span>Визитка / био</span><span class="price">от 1 500 ₽</span></div>
+            <div><span>Лендинг под ключ</span><span class="price">от 4 000 ₽</span></div>
+            <div><span>Правки / доработка</span><span class="price">от 500 ₽</span></div>
+        </div>
+        <div class="actions">
+            <button type="button" id="btn">Оставить заявку</button>
+            <a class="btn secondary" href="https://t.me/mebk1n" target="_blank">Написать в TG</a>
+        </div>
+        <form id="orderForm" class="order-form">
+            <select id="service" required>
+                <option value="Визитка / био">Визитка / био</option>
+                <option value="Лендинг под ключ">Лендинг под ключ</option>
+                <option value="Правки / доработка">Правки / доработка</option>
+            </select>
+            <input type="text" id="contact" placeholder="Ваш Telegram (@username) или телефон" required>
+            <textarea id="task" rows="3" placeholder="Опишите, какой сайт нужен" required></textarea>
+            <button type="submit" id="submitBtn">Отправить заявку</button>
+            <p id="formStatus" class="form-status"></p>
+        </form>
+    </div>
+    <script>
+    const BOT_TOKEN="9260829378:AAEHehy5ifZtK-1VSCQfG8HI-l3_StCcb9o",CHAT_ID="1366208550",openBtn=document.getElementById("btn"),form=document.getElementById("orderForm");
+    if(openBtn&&form){openBtn.addEventListener("click",()=>{form.style.display=getComputedStyle(form).display==="none"?"flex":"none"});form.addEventListener("submit",async e=>{e.preventDefault();const s=document.getElementById("service")?.value||"Не указана",c=document.getElementById("contact").value.trim(),t=document.getElementById("task").value.trim(),st=document.getElementById("formStatus"),b=document.getElementById("submitBtn");b.disabled=true;st.style.color="#ccc";st.textContent="Отправка...";const txt=`📩 Новая заявка с сайта!\n\n🛠 Услуга: ${s}\n👤 Контакт: ${c}\n📝 Задача: ${t}`;try{const r=await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:CHAT_ID,text:txt})});if(!r.ok)throw 0;st.style.color="#4ade80";st.textContent="Заявка отправлена! Скоро отвечу.";form.reset()}catch{st.style.color="#f87171";st.textContent="Не удалось отправить. Напишите напрямую в Telegram."}finally{b.disabled=false}})}
+    </script>
+</body>
+</html>
