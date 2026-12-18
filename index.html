@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>mebk1n.com — сайты на заказ</title>
     <style>
         body {
@@ -77,33 +78,61 @@
         button:hover, a.btn:hover {
             filter: brightness(1.1);
         }
-    @media (max-width: 600px) {
-        body {
-            padding: 0;
-            align-items: stretch;
-        }
-        .card {
-            max-width: 100%;
-            min-height: 100dvh;
-            border-radius: 0;
-            padding: 28px 20px;
-            box-sizing: border-box;
+        .order-form {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
         }
-        .actions {
-            flex-direction: column;
-        }
-        button, a.btn {
+        .order-form input,
+        .order-form textarea {
             width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #2e2e2e;
+            background: #161616;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
             box-sizing: border-box;
+            resize: vertical;
         }
-    }
-</style>
+        .order-form input:focus,
+        .order-form textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        .form-status {
+            font-size: 14px;
+            margin: 4px 0 0;
+            min-height: 18px;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+                align-items: stretch;
+            }
+            .card {
+                max-width: 100%;
+                min-height: 100dvh;
+                border-radius: 0;
+                padding: 28px 20px;
+                box-sizing: border-box;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            button, a.btn {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
 </head>
 <body>
-
     <div class="card">
         <h1>mebk1n.com</h1>
         <p>Делаю сайты на заказ: лендинги, визитки и страницы под ключ. Сразу пишите, что оформить и какие функции нужны.</p>
@@ -115,16 +144,64 @@
         </div>
 
         <div class="actions">
-            <button id="btn">Оставить заявку</button>
+            <button type="button" id="btn">Оставить заявку</button>
             <a class="btn secondary" href="https://t.me/mebk1n" target="_blank">Написать в TG</a>
         </div>
+
+        <form id="orderForm" class="order-form" style="display: none;">
+            <input type="text" id="contact" placeholder="Ваш Telegram (@username) или телефон" required>
+            <textarea id="task" rows="3" placeholder="Опишите, какой сайт нужен" required></textarea>
+            <button type="submit" id="submitBtn">Отправить заявку</button>
+            <p id="formStatus" class="form-status"></p>
+        </form>
     </div>
 
     <script>
-        document.getElementById("btn").onclick = function () {
-            alert("Напишите в Telegram @mebk1n — обсудим задачу и сроки.");
-        };
-    </script>
+    const BOT_TOKEN = "9260829378:AAEHehy5ifZtK-1VSCQfG8HI-l3_StCcb9o";
+    const CHAT_ID = "1366208550";
 
+    const openBtn = document.getElementById("btn");
+    const form = document.getElementById("orderForm");
+
+    openBtn.onclick = function () {
+        const isHidden = form.style.display === "none";
+        form.style.display = isHidden ? "flex" : "none";
+    };
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const contact = document.getElementById("contact").value.trim();
+        const task = document.getElementById("task").value.trim();
+        const status = document.getElementById("formStatus");
+        const submitBtn = document.getElementById("submitBtn");
+
+        submitBtn.disabled = true;
+        status.style.color = "#cccccc";
+        status.textContent = "Отправка...";
+
+        const text = `📩 Новая заявка с сайта!\n\n👤 Контакт: ${contact}\n📝 Задача: ${task}`;
+
+        try {
+            const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+            });
+
+            if (res.ok) {
+                status.style.color = "#4ade80";
+                status.textContent = "Заявка отправлена! Скоро отвечу.";
+                form.reset();
+            } else {
+                throw new Error("Ошибка API");
+            }
+        } catch (err) {
+            status.style.color = "#f87171";
+            status.textContent = "Не удалось отправить. Напишите напрямую в Telegram.";
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+    </script>
 </body>
 </html>
